@@ -1,13 +1,5 @@
 import type { Preview } from '@storybook/vue3-vite'
-import tagBadges from './tagBadges'
-
-declare global {
-  interface Window {
-    tagBadges: typeof tagBadges
-  }
-}
-
-window.tagBadges = tagBadges
+import { DocsPage } from './DocsPage'
 
 const preview: Preview = {
   parameters: {
@@ -16,6 +8,10 @@ const preview: Preview = {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+    },
+
+    docs: {
+      page: DocsPage,
     },
   },
 }
